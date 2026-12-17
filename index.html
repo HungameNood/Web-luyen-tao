@@ -590,10 +590,21 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
             Lưu nhiều bộ đề cùng ảnh và đáp án ngay trên trình duyệt. Mọi chỉnh sửa nhanh đều tự động đồng bộ vào bộ đề tương ứng.
           </p>
         </div>
-        <button id="saveCurrentToLibraryBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shrink-0">
-          <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
-          Lưu đề đang mở
-        </button>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="saveCurrentToLibraryBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
+            Lưu đề đang mở
+          </button>
+          <button id="libCreateFromFileBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+            Tạo đề từ file
+          </button>
+          <label for="libImportJsonInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="file-input" class="w-4 h-4"></i>
+            Nhập JSON
+            <input id="libImportJsonInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
       </div>
       <div id="libraryList" class="space-y-3"></div>
     </section>
@@ -717,7 +728,7 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
         <div class="text-center flex-1 min-w-0">
-          <h3 id="shuffleModalHeading" class="text-base sm:text-lg font-bold text-slate-900 truncate">Chọn chế độ đảo đề</h3>
+          <h3 id="shuffleModalHeading" class="text-base sm:text-lg font-bold text-slate-900 truncate">Điểm Đúng/Sai & Thời gian</h3>
           <p id="shuffleModalPageLabel" class="text-[11px] font-semibold text-indigo-600 mt-0.5">Trang 1 / 2</p>
         </div>
         <button id="modalNextPageBtn" type="button" title="Ngăn tiếp theo" class="w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition disabled:opacity-40 disabled:cursor-not-allowed">
@@ -727,28 +738,8 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
 
       <p id="shuffleModalSummary" class="text-xs text-slate-500 text-center"></p>
 
-      <!-- PAGE 1: Shuffle Options -->
-      <div id="modalPage1" class="space-y-2.5">
-        <button id="modalShuffleAnswersBtn" data-mode="answers" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
-          <span>Đảo đáp án</span>
-          <i data-lucide="arrow-up-down" class="w-4 h-4 text-indigo-600"></i>
-        </button>
-        <button id="modalShuffleQuestionsBtn" data-mode="questions" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
-          <span>Đảo câu hỏi</span>
-          <i data-lucide="list-restart" class="w-4 h-4 text-indigo-600"></i>
-        </button>
-        <button id="modalShuffleBothBtn" data-mode="both" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
-          <span>Đảo câu hỏi và đáp án</span>
-          <i data-lucide="shuffle" class="w-4 h-4 text-indigo-600"></i>
-        </button>
-        <button id="modalKeepOriginalBtn" data-mode="none" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
-          <span>Giữ nguyên thứ tự gốc</span>
-          <i data-lucide="list-ordered" class="w-4 h-4 text-indigo-600"></i>
-        </button>
-      </div>
-
-      <!-- PAGE 2: True/False Scoring & Countdown Timer -->
-      <div id="modalPage2" class="hidden space-y-4">
+      <!-- PAGE 1: True/False Scoring & Countdown Timer -->
+      <div id="modalPage1" class="space-y-4">
         <div class="space-y-2">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Cách tính điểm câu Đúng / Sai</div>
           <button type="button" data-tf-score="even" class="tf-score-option-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 transition">
@@ -766,6 +757,26 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
           <input id="modalTimerInput" type="tel" inputmode="numeric" pattern="[0-9]*" placeholder="Để trống nếu không giới hạn" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-indigo-500" />
           <p class="text-[11px] text-slate-400">Hết giờ hệ thống sẽ tự nộp bài và chấm điểm.</p>
         </div>
+      </div>
+
+      <!-- PAGE 2: Shuffle Options -->
+      <div id="modalPage2" class="hidden space-y-2.5">
+        <button id="modalShuffleAnswersBtn" data-mode="answers" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
+          <span>Đảo đáp án</span>
+          <i data-lucide="arrow-up-down" class="w-4 h-4 text-indigo-600"></i>
+        </button>
+        <button id="modalShuffleQuestionsBtn" data-mode="questions" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
+          <span>Đảo câu hỏi</span>
+          <i data-lucide="list-restart" class="w-4 h-4 text-indigo-600"></i>
+        </button>
+        <button id="modalShuffleBothBtn" data-mode="both" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
+          <span>Đảo câu hỏi và đáp án</span>
+          <i data-lucide="shuffle" class="w-4 h-4 text-indigo-600"></i>
+        </button>
+        <button id="modalKeepOriginalBtn" data-mode="none" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
+          <span>Giữ nguyên thứ tự gốc</span>
+          <i data-lucide="list-ordered" class="w-4 h-4 text-indigo-600"></i>
+        </button>
       </div>
 
       <button id="modalConfirmShuffleBtn" type="button" disabled class="w-full px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-semibold transition flex items-center justify-center gap-2">
@@ -3063,7 +3074,7 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
       currentModalPage = p;
       document.getElementById('modalPage1').classList.toggle('hidden', p !== 1);
       document.getElementById('modalPage2').classList.toggle('hidden', p !== 2);
-      document.getElementById('shuffleModalHeading').textContent = p === 1 ? 'Chọn chế độ đảo đề' : 'Điểm Đúng/Sai & Thời gian';
+      document.getElementById('shuffleModalHeading').textContent = p === 1 ? 'Điểm Đúng/Sai & Thời gian' : 'Chọn chế độ đảo đề';
       document.getElementById('shuffleModalPageLabel').textContent = `Trang ${p} / 2`;
       document.getElementById('modalPrevPageBtn').disabled = p === 1;
       document.getElementById('modalNextPageBtn').disabled = p === 2;
@@ -3105,8 +3116,8 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
     });
     document.getElementById('modalConfirmShuffleBtn').addEventListener('click', () => {
       if (pendingShuffleMode === null) {
-        setModalPage(1);
-        showMiniToast('Vui lòng chọn 1 chế độ đảo đề ở Trang 1.');
+        setModalPage(2);
+        showMiniToast('Vui lòng chọn 1 chế độ đảo đề ở Trang 2.');
         return;
       }
       state.practiceMode = pendingPracticeMode || 'practice';
@@ -3564,6 +3575,7 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" data-action="open" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Làm bài</button>
             <button type="button" data-action="edit" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Sửa đề</button>
+            <button type="button" data-action="export" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition">Xuất JSON</button>
             <button type="button" data-action="delete" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition">Xóa</button>
           </div>
         `;
@@ -3584,6 +3596,19 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
           saveQuizToStorage();
           switchView('editor');
         });
+        card.querySelector('[data-action="export"]').addEventListener('click', () => {
+          const safeName = String(item.title || 'de_luyen_tap')
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'de_luyen_tap';
+          const blob = new Blob([JSON.stringify(item.quiz, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${safeName}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showMiniToast(`Đã xuất "${item.title}" thành JSON`);
+        });
         card.querySelector('[data-action="delete"]').addEventListener('click', async () => {
           const all = await idbLoadLibrary();
           const filtered = all.filter(x => x.id !== item.id);
@@ -3597,6 +3622,53 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
 
     navBtns.library.addEventListener('click', () => switchView('library'));
     document.getElementById('saveCurrentToLibraryBtn').addEventListener('click', () => syncQuizToLibrary(true));
+    document.getElementById('libCreateFromFileBtn').addEventListener('click', () => switchView('upload'));
+    document.getElementById('libImportJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const lib = await idbLoadLibrary();
+        if (parsed && Array.isArray(parsed.questions)) {
+          const qs = parsed.questions;
+          const entry = {
+            id: 'lib_' + Date.now(),
+            title: parsed.title || file.name.replace(/\.[^.]+$/, ''),
+            updatedAt: new Date().toISOString(),
+            questionCount: qs.length,
+            mcCount: qs.filter(q => q.type === 'mc').length,
+            tfCount: qs.filter(q => q.type === 'tf').length,
+            saCount: qs.filter(q => q.type === 'sa').length,
+            quiz: parsed,
+            originalQuestions: JSON.parse(JSON.stringify(qs))
+          };
+          lib.unshift(entry);
+          await idbSaveLibrary(lib);
+          showMiniToast(`Đã nhập "${entry.title}" vào thư viện!`);
+          renderLibrary();
+        } else if (Array.isArray(parsed)) {
+          let added = 0;
+          parsed.forEach(item => {
+            if (item && item.quiz && Array.isArray(item.quiz.questions)) {
+              const id = item.id || ('lib_' + Date.now() + '_' + added);
+              const idx = lib.findIndex(x => x.id === id);
+              if (idx >= 0) lib[idx] = { ...item, id };
+              else lib.unshift({ ...item, id });
+              added++;
+            }
+          });
+          await idbSaveLibrary(lib);
+          showMiniToast(`Đã nhập ${added} bộ đề vào thư viện!`);
+          renderLibrary();
+        } else {
+          showMiniToast('File JSON không đúng định dạng bộ đề.');
+        }
+      } catch (err) {
+        showMiniToast('Không thể đọc file JSON.');
+      }
+    });
 
     // ==========================================
     // QUICK EDIT CURRENT QUESTION & AUTO-SYNC
