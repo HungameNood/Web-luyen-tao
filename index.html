@@ -204,7 +204,12 @@
     html.dark .text-slate-400 {
       color: #94A3B8 !important;
     }
-    html.dark input,
+    html.dark input[type="checkbox"] {
+      color-scheme: dark;
+      background-color: #0F172A !important;
+      border-color: #64748B !important;
+    }
+    html.dark input:not([type="checkbox"]),
     html.dark textarea,
     html.dark select {
       background-color: #0F172A !important;
@@ -242,6 +247,114 @@
       background-color: rgba(239, 68, 68, 0.16) !important;
       border-color: #EF4444 !important;
       color: #FEE2E2 !important;
+    }
+    /* Cohesive Dark Mode semantic surfaces, borders & high-contrast text */
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/70 {
+      background-color: rgba(99, 102, 241, 0.18) !important;
+    }
+    html.dark .border-indigo-200,
+    html.dark .border-indigo-300 {
+      border-color: rgba(129, 140, 248, 0.45) !important;
+    }
+    html.dark .text-indigo-600,
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-900 {
+      color: #C7D2FE !important;
+    }
+    html.dark #finalScoreValue {
+      color: #818CF8 !important;
+    }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/70 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-300 {
+      border-color: rgba(52, 211, 153, 0.4) !important;
+    }
+    html.dark .text-emerald-600,
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900 {
+      color: #A7F3D0 !important;
+    }
+    html.dark .bg-red-50,
+    html.dark .bg-rose-50 {
+      background-color: rgba(239, 68, 68, 0.16) !important;
+    }
+    html.dark .border-red-200,
+    html.dark .border-rose-200 {
+      border-color: rgba(248, 113, 113, 0.4) !important;
+    }
+    html.dark .text-red-600,
+    html.dark .text-red-700,
+    html.dark .text-red-800,
+    html.dark .text-red-900 {
+      color: #FECACA !important;
+    }
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/70 {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+    }
+    html.dark .border-amber-200,
+    html.dark .border-amber-300 {
+      border-color: rgba(251, 191, 36, 0.4) !important;
+    }
+    html.dark .text-amber-600,
+    html.dark .text-amber-700,
+    html.dark .text-amber-800,
+    html.dark .text-amber-900 {
+      color: #FDE68A !important;
+    }
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-50\/50,
+    html.dark .bg-sky-100,
+    html.dark .bg-blue-50 {
+      background-color: rgba(14, 165, 233, 0.16) !important;
+    }
+    html.dark .border-sky-200,
+    html.dark .border-sky-500 {
+      border-color: rgba(56, 189, 248, 0.45) !important;
+    }
+    html.dark .text-sky-600,
+    html.dark .text-sky-700,
+    html.dark .text-sky-800,
+    html.dark .text-sky-900,
+    html.dark .text-blue-700,
+    html.dark .text-blue-800,
+    html.dark .text-blue-900 {
+      color: #BAE6FD !important;
+    }
+    html.dark .bg-orange-50,
+    html.dark .bg-orange-50\/70 {
+      background-color: rgba(249, 115, 22, 0.16) !important;
+    }
+    html.dark .border-orange-200 {
+      border-color: rgba(251, 146, 60, 0.45) !important;
+    }
+    html.dark .text-orange-500,
+    html.dark .text-orange-600,
+    html.dark .text-orange-700,
+    html.dark .text-orange-800,
+    html.dark .text-orange-900 {
+      color: #FED7AA !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover {
+      background-color: #334155 !important;
+    }
+    html.dark .bg-slate-200 {
+      background-color: #334155 !important;
+    }
+    html.dark #historyModal:not(.hidden) > div {
+      background-color: #1E293B !important;
+      border-color: #334155 !important;
+    }
+    html.dark #historyModal:not(.hidden) > div,
+    #historyModal:not(.hidden) > div {
+      animation: animModalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     html.dark .shuffle-option-btn.selected,
     html.dark .mode-option-btn.selected,
@@ -592,6 +705,12 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
         <p id="finalScoreNote" class="text-xs text-slate-500 mt-2">
           Điểm được tính dựa trên kết quả làm đúng ngay ở lần kiểm tra đầu tiên.
         </p>
+        <div class="mt-2.5 flex justify-center">
+          <span id="finalAttemptBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <i data-lucide="history" class="w-3 h-3"></i>
+            <span id="finalAttemptBadgeText">Lần làm thứ 1</span>
+          </span>
+        </div>
 
         <div class="grid grid-cols-3 gap-3 mt-6 max-w-md mx-auto">
           <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
@@ -617,6 +736,10 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
             <i data-lucide="alert-circle" class="w-4 h-4 text-red-500"></i>
             Làm lại câu sai ban đầu
           </button>
+          <button id="resultsHistoryToggleBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="history" class="w-4 h-4"></i>
+            <span id="resultsHistoryToggleText">Lịch sử (0)</span>
+          </button>
         </div>
       </div>
 
@@ -634,11 +757,11 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
       <!-- Review List -->
       <div id="reviewList" class="space-y-3"></div>
 
-      <!-- Practice History -->
-      <div class="bg-white rounded-2xl p-5 azota-shadow border border-slate-100 space-y-3">
+      <!-- Practice History (toggleable) -->
+      <div id="historyCard" class="hidden bg-white rounded-2xl p-5 azota-shadow border border-slate-100 space-y-3 anim-view-enter">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-1.5">
-            <i data-lucide="history" class="w-4 h-4 text-indigo-600"></i>
+            <i data-lucide="history" class="w-4 h-4 text-sky-600"></i>
             Lịch sử các lần luyện tập
           </h3>
           <button id="clearHistoryBtn" type="button" class="text-xs font-semibold text-red-600 hover:underline">Xóa lịch sử</button>
@@ -679,6 +802,10 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
             <i data-lucide="share-2" class="w-4 h-4"></i>
             Xuất thư viện chung
           </button>
+          <button id="libHistoryBtn" type="button" title="Xem lịch sử các lần luyện tập" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="history" class="w-4 h-4 text-sky-600"></i>
+            Lịch sử
+          </button>
         </div>
         <div class="w-full pt-3 mt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <p class="text-[11px] sm:text-xs text-slate-500">Tick chọn nhiều đề để xóa cùng lúc (xóa xong bấm <strong>Xuất thư viện chung</strong> rồi tải đè lên GitHub để đồng bộ xóa).</p>
@@ -694,6 +821,11 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
           </div>
         </div>
       </div>
+      <label id="libSelectAllRow" for="libSelectAllCheckbox" class="hidden cursor-pointer bg-white rounded-xl px-4 py-2.5 border border-slate-200 azota-shadow flex items-center gap-3 select-none">
+        <input id="libSelectAllCheckbox" type="checkbox" class="w-4 h-4 rounded accent-red-600 cursor-pointer shrink-0" />
+        <span class="text-sm font-semibold text-slate-800">Chọn tất cả</span>
+        <span id="libSelectAllCount" class="text-xs text-slate-500 ml-auto"></span>
+      </label>
       <div id="libraryList" class="space-y-3"></div>
     </section>
 
@@ -808,6 +940,26 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
         <span>Tiếp tục</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
+    </div>
+  </div>
+
+  <!-- Practice History Modal (opened from Library) -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg p-5 sm:p-6 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 shrink-0">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 min-w-0">
+          <i data-lucide="history" class="w-5 h-5 text-sky-600 shrink-0"></i>
+          <span id="historyModalTitle" class="truncate">Lịch sử các lần luyện tập</span>
+        </h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="historyModalShowAllBtn" type="button" class="hidden text-xs font-semibold text-sky-600 hover:underline">Xem tất cả</button>
+          <button id="clearHistoryModalBtn" type="button" class="text-xs font-semibold text-red-600 hover:underline">Xóa lịch sử</button>
+          <button id="closeHistoryModalBtn" type="button" title="Đóng" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="historyModalList" class="space-y-2 text-xs sm:text-sm overflow-y-auto pr-1 flex-1"></div>
     </div>
   </div>
 
@@ -1088,7 +1240,32 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
       try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]') || []; } catch (e) { return []; }
     }
     function saveHistory(list) {
-      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 50))); } catch (e) {}
+      const trimmed = list.slice(0, 50);
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
+      } catch (e) {
+        // Fallback: keep snapshots for newest items and drop oldest snapshots if storage quota is full
+        try {
+          const reduced = trimmed.map((item, idx) => {
+            if (idx >= 10 && item && item.snapshot) {
+              const copy = { ...item };
+              delete copy.snapshot;
+              return copy;
+            }
+            return item;
+          });
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(reduced));
+        } catch (e2) {
+          try {
+            const minimal = trimmed.map(item => {
+              const copy = { ...item };
+              delete copy.snapshot;
+              return copy;
+            });
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(minimal));
+          } catch (e3) {}
+        }
+      }
     }
 
     // Default sample quiz covering all 3 question types
@@ -2142,7 +2319,13 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
           wrong: initialWrongCount,
           skipped: skippedCount,
           total: questions.length,
-          durationSec: durSec
+          durationSec: durSec,
+          snapshot: {
+            quiz: JSON.parse(JSON.stringify(state.quiz)),
+            progress: JSON.parse(JSON.stringify(state.progress)),
+            practiceMode: state.practiceMode,
+            tfScoringMode: state.tfScoringMode
+          }
         });
         saveHistory(hist);
         state.attemptRecorded = true;
@@ -2275,37 +2458,148 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
       }
     }
 
-    function renderHistoryList() {
-      const box = document.getElementById('historyList');
-      if (!box) return;
+    function countQuizAttempts(title) {
+      const target = String(title || '').trim();
+      if (!target) return 0;
+      return loadHistory().filter(h => String(h.title || '').trim() === target).length;
+    }
+
+    let historyModalFilterTitle = null;
+
+    function openHistoryAttempt(histId) {
       const hist = loadHistory();
-      if (!hist.length) {
-        box.innerHTML = '<div class="text-slate-500 text-xs py-2">Chưa có lịch sử làm bài.</div>';
+      const h = hist.find(x => x && x.id === histId);
+      if (!h) return;
+      if (!h.snapshot || !h.snapshot.quiz || !h.snapshot.progress || typeof h.snapshot.progress !== 'object') {
+        showMiniToast('Lần làm cũ này chưa lưu chi tiết bài làm để mở lại trang kết quả.');
         return;
       }
-      box.innerHTML = hist.map(h => {
+      state.quiz = JSON.parse(JSON.stringify(h.snapshot.quiz));
+      state.originalQuestions = JSON.parse(JSON.stringify(h.snapshot.quiz.questions || []));
+      state.progress = JSON.parse(JSON.stringify(h.snapshot.progress));
+      state.practiceMode = h.snapshot.practiceMode || h.mode || 'practice';
+      state.tfScoringMode = h.snapshot.tfScoringMode || h.tfScoringMode || 'ladder';
+      state.attemptRecorded = true;
+      state.currentIndex = 0;
+      state.reviewFilter = 'all';
+      stopCountdownTimer();
+      const hm = document.getElementById('historyModal');
+      if (hm) hm.classList.add('hidden');
+      switchView('results');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showMiniToast(`Đang xem kết quả: ${h.title || 'Đề luyện tập'}`);
+    }
+
+    function buildHistoryItemsHtml(hist) {
+      if (!hist.length) {
+        return '<div class="text-slate-500 text-xs py-3 text-center">Chưa có lịch sử làm bài.</div>';
+      }
+      return hist.map(h => {
         const dt = new Date(h.dateIso);
         const dateStr = dt.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
         const mins = Math.floor((h.durationSec || 0) / 60);
         const secs = (h.durationSec || 0) % 60;
+        const hasSnap = !!(h.snapshot && h.snapshot.quiz);
         return `
-          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <button type="button" data-hist-id="${escapeHtml(h.id || '')}" class="w-full text-left flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 transition cursor-pointer">
             <div class="min-w-0">
               <div class="font-semibold text-slate-900 truncate">${escapeHtml(h.title || 'Đề luyện tập')}</div>
-              <div class="text-[11px] text-slate-500">${dateStr} • ${h.mode === 'exam' ? 'Thi thật' : 'Luyện tập'} • ${mins}p${secs}s</div>
+              <div class="text-[11px] text-slate-500">${dateStr} • ${h.mode === 'exam' ? 'Thi thật' : 'Luyện tập'} • ${mins}p${secs}s${hasSnap ? ' • Nhấn để xem kết quả' : ''}</div>
             </div>
             <div class="text-right shrink-0">
               <div class="font-extrabold text-indigo-600">${Number(h.score10).toFixed(2).replace('.', ',')}/10</div>
               <div class="text-[11px] text-slate-500">Đúng ${h.firstCorrect}/${h.total} • Sai ${h.wrong}</div>
             </div>
-          </div>
+          </button>
         `;
       }).join('');
     }
-    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+
+    function bindHistoryItemClicks(container) {
+      if (!container) return;
+      container.querySelectorAll('[data-hist-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openHistoryAttempt(btn.dataset.histId);
+        });
+      });
+    }
+
+    function renderHistoryList() {
+      const allHist = loadHistory();
+      const box = document.getElementById('historyList');
+      if (box) {
+        box.innerHTML = buildHistoryItemsHtml(allHist);
+        bindHistoryItemClicks(box);
+      }
+
+      const modalBox = document.getElementById('historyModalList');
+      const modalTitle = document.getElementById('historyModalTitle');
+      const showAllBtn = document.getElementById('historyModalShowAllBtn');
+      const filteredHist = historyModalFilterTitle
+        ? allHist.filter(h => String(h.title || '').trim() === String(historyModalFilterTitle).trim())
+        : allHist;
+      if (modalBox) {
+        modalBox.innerHTML = buildHistoryItemsHtml(filteredHist);
+        bindHistoryItemClicks(modalBox);
+      }
+      if (modalTitle) {
+        modalTitle.textContent = historyModalFilterTitle
+          ? `Lịch sử: ${historyModalFilterTitle}`
+          : 'Lịch sử các lần luyện tập';
+      }
+      if (showAllBtn) {
+        showAllBtn.classList.toggle('hidden', !historyModalFilterTitle);
+      }
+
+      const toggleTxt = document.getElementById('resultsHistoryToggleText');
+      if (toggleTxt) toggleTxt.textContent = `Lịch sử (${allHist.length})`;
+      const attemptCount = countQuizAttempts(state.quiz && state.quiz.title);
+      const attemptBadge = document.getElementById('finalAttemptBadge');
+      const attemptTxt = document.getElementById('finalAttemptBadgeText');
+      if (attemptBadge && attemptTxt) {
+        if (attemptCount > 0) {
+          attemptBadge.classList.remove('hidden');
+          attemptTxt.textContent = `Lần làm thứ ${attemptCount}`;
+        } else {
+          attemptBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    function clearAllHistoryAndRefresh() {
       saveHistory([]);
       renderHistoryList();
+      if (state.view === 'library') renderLibrary();
       showMiniToast('Đã xóa lịch sử luyện tập');
+    }
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', clearAllHistoryAndRefresh);
+    document.getElementById('clearHistoryModalBtn').addEventListener('click', clearAllHistoryAndRefresh);
+    document.getElementById('historyModalShowAllBtn').addEventListener('click', () => {
+      historyModalFilterTitle = null;
+      renderHistoryList();
+    });
+
+    document.getElementById('resultsHistoryToggleBtn').addEventListener('click', () => {
+      const card = document.getElementById('historyCard');
+      if (!card) return;
+      const willShow = card.classList.contains('hidden');
+      card.classList.toggle('hidden', !willShow);
+      if (willShow) {
+        renderHistoryList();
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      lucide.createIcons();
+    });
+
+    document.getElementById('libHistoryBtn').addEventListener('click', () => {
+      historyModalFilterTitle = null;
+      renderHistoryList();
+      document.getElementById('historyModal').classList.remove('hidden');
+      lucide.createIcons();
+    });
+    document.getElementById('closeHistoryModalBtn').addEventListener('click', () => {
+      document.getElementById('historyModal').classList.add('hidden');
     });
 
     document.querySelectorAll('.review-filter-btn').forEach(btn => {
@@ -4028,7 +4322,9 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
       for (const sid of Array.from(selectedLibraryIds)) {
         if (!validIds.has(sid)) selectedLibraryIds.delete(sid);
       }
-      updateLibraryBulkDeleteUI();
+      const selectAllRow = document.getElementById('libSelectAllRow');
+      if (selectAllRow) selectAllRow.classList.toggle('hidden', !lib.length);
+      updateLibraryBulkDeleteUI(lib.length);
       if (!lib.length) {
         box.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-100 azota-shadow">Thư viện đang trống. Nhấn <strong>Lưu đề đang mở</strong> để lưu bộ đề hiện tại vào đây.</div>';
         return;
@@ -4058,10 +4354,14 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
               ${item.isShared ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">Đề chung</span>' : ''}
               ${isCurrent ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Đang mở</span>' : ''}
             </div>
-            <p class="text-xs text-slate-500 mt-1">${item.questionCount} câu (${item.mcCount || 0} TN • ${item.tfCount || 0} Đ/S • ${item.saCount || 0} TLN) • Cập nhật: ${timeStr}</p>
+            <p class="text-xs text-slate-500 mt-1">${item.questionCount} câu (${item.mcCount || 0} TN • ${item.tfCount || 0} Đ/S • ${item.saCount || 0} TLN) • <span class="font-semibold ${countQuizAttempts(item.title) > 0 ? 'text-indigo-600' : 'text-slate-400'}">Đã làm ${countQuizAttempts(item.title)} lần</span> • Cập nhật: ${timeStr}</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" data-action="open" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Làm bài</button>
+            <button type="button" data-action="history" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold transition flex items-center gap-1">
+              <i data-lucide="history" class="w-3.5 h-3.5"></i>
+              Lịch sử
+            </button>
             <button type="button" data-action="edit" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Sửa đề</button>
             <button type="button" data-action="export" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition">Xuất JSON</button>
             <button type="button" data-action="delete" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition">Xóa</button>
@@ -4070,7 +4370,13 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
         card.querySelector('[data-action="select"]').addEventListener('change', (e) => {
           if (e.target.checked) selectedLibraryIds.add(item.id);
           else selectedLibraryIds.delete(item.id);
-          updateLibraryBulkDeleteUI();
+          updateLibraryBulkDeleteUI(lib.length);
+        });
+        card.querySelector('[data-action="history"]').addEventListener('click', () => {
+          historyModalFilterTitle = item.title;
+          renderHistoryList();
+          document.getElementById('historyModal').classList.remove('hidden');
+          lucide.createIcons();
         });
         card.querySelector('[data-action="star"]').addEventListener('click', async () => {
           const all = await idbLoadLibrary();
@@ -4123,18 +4429,39 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
         });
         box.appendChild(card);
       });
+      lucide.createIcons();
     }
 
     navBtns.library.addEventListener('click', () => switchView('library'));
     document.getElementById('saveCurrentToLibraryBtn').addEventListener('click', () => syncQuizToLibrary(true));
     const selectedLibraryIds = new Set();
 
-    function updateLibraryBulkDeleteUI() {
+    function updateLibraryBulkDeleteUI(totalCount) {
       const btn = document.getElementById('libDeleteSelectedBtn');
       const txt = document.getElementById('libDeleteSelectedText');
-      if (txt) txt.textContent = `Xóa đã chọn (${selectedLibraryIds.size})`;
-      if (btn) btn.disabled = selectedLibraryIds.size === 0;
+      const cbAll = document.getElementById('libSelectAllCheckbox');
+      const cntEl = document.getElementById('libSelectAllCount');
+      const selCount = selectedLibraryIds.size;
+      if (txt) txt.textContent = `Xóa đã chọn (${selCount})`;
+      if (btn) btn.disabled = selCount === 0;
+      if (cbAll && typeof totalCount === 'number') {
+        cbAll.checked = totalCount > 0 && selCount === totalCount;
+        cbAll.indeterminate = selCount > 0 && selCount < totalCount;
+      }
+      if (cntEl && typeof totalCount === 'number') {
+        cntEl.textContent = selCount > 0 ? `Đã chọn ${selCount}/${totalCount}` : `${totalCount} bộ đề`;
+      }
     }
+
+    document.getElementById('libSelectAllCheckbox').addEventListener('change', async (e) => {
+      const lib = await idbLoadLibrary();
+      if (e.target.checked) {
+        lib.forEach(x => selectedLibraryIds.add(x.id));
+      } else {
+        selectedLibraryIds.clear();
+      }
+      renderLibrary();
+    });
 
     document.getElementById('libDeleteSelectedBtn').addEventListener('click', async () => {
       if (selectedLibraryIds.size === 0) return;
