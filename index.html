@@ -456,21 +456,21 @@
         <button id="themeToggleBtn" type="button" title="Chuyển chế độ Sáng / Tối" class="w-8 h-8 rounded-lg border border-slate-300 bg-white flex items-center justify-center transition shrink-0">
           <i id="themeToggleIcon" data-lucide="sun" class="w-4 h-4 text-amber-500"></i>
         </button>
-        <button id="navUploadBtn" type="button" class="px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-emerald-50/70 border border-transparent flex items-center gap-1.5 transition">
+        <button id="navUploadBtn" type="button" class="px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:bg-emerald-50/70 border border-transparent flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition">
           <i data-lucide="file-up" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-          <span class="hidden sm:inline">Tải đề</span>
+          <span class="nav-label inline">Tải đề</span>
         </button>
-        <button id="navPracticeBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1.5 transition">
+        <button id="navPracticeBtn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition">
           <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-          <span>Luyện tập</span>
+          <span class="nav-label hidden sm:inline">Luyện tập</span>
         </button>
-        <button id="navLibraryBtn" type="button" class="px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-amber-50/70 border border-transparent flex items-center gap-1.5 transition">
+        <button id="navLibraryBtn" type="button" class="px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:bg-amber-50/70 border border-transparent flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition">
           <i data-lucide="folder-open" class="w-4 h-4 text-amber-500 fill-amber-300/60 shrink-0"></i>
-          <span class="hidden sm:inline">Thư viện</span>
+          <span class="nav-label inline">Thư viện</span>
         </button>
-        <button id="navEditorBtn" type="button" class="px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-orange-50/70 border border-transparent flex items-center gap-1.5 transition">
+        <button id="navEditorBtn" type="button" class="px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:bg-orange-50/70 border border-transparent flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition">
           <i data-lucide="square-pen" class="w-4 h-4 text-orange-500 shrink-0"></i>
-          <span>Sửa</span>
+          <span class="nav-label inline">Sửa</span>
         </button>
       </nav>
     </div>
@@ -1547,22 +1547,28 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
         }
       });
       const navActiveClasses = {
-        welcome: 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 transition',
-        practice: 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1.5 transition',
-        library: 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1.5 transition',
-        editor: 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-orange-50 text-orange-700 border border-orange-200 flex items-center gap-1.5 transition'
+        welcome: 'px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition',
+        practice: 'px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition',
+        library: 'px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition',
+        editor: 'px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold bg-orange-50 text-orange-700 border border-orange-200 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition'
       };
       const navInactiveClasses = {
-        welcome: 'px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-emerald-50/70 border border-transparent flex items-center gap-1.5 transition',
-        practice: 'px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-indigo-50/70 border border-transparent flex items-center gap-1.5 transition',
-        library: 'px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-amber-50/70 border border-transparent flex items-center gap-1.5 transition',
-        editor: 'px-2 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-orange-50/70 border border-transparent flex items-center gap-1.5 transition'
+        welcome: 'px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:bg-emerald-50/70 border border-transparent flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition',
+        practice: 'px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:bg-indigo-50/70 border border-transparent flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition',
+        library: 'px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:bg-amber-50/70 border border-transparent flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition',
+        editor: 'px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:bg-orange-50/70 border border-transparent flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition'
       };
       Object.keys(navBtns).forEach(k => {
         const active = k === viewName;
         navBtns[k].className = active
           ? (navActiveClasses[k] || navActiveClasses.practice)
           : (navInactiveClasses[k] || navInactiveClasses.practice);
+        const labelEl = navBtns[k].querySelector('.nav-label');
+        if (labelEl) {
+          labelEl.className = active
+            ? 'nav-label hidden sm:inline'
+            : 'nav-label inline whitespace-nowrap';
+        }
       });
 
       practiceFooter.classList.toggle('hidden', viewName !== 'practice');
