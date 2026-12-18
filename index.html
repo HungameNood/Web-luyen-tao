@@ -605,6 +605,10 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
             Nhập JSON
             <input id="libImportJsonInput" type="file" accept=".json" class="hidden" />
           </label>
+          <button id="libExportSharedBtn" type="button" title="Xuất file shared_library.json để tải lên GitHub Pages chia sẻ cho mọi người" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            Xuất thư viện chung
+          </button>
         </div>
       </div>
       <div id="libraryList" class="space-y-3"></div>
@@ -3584,6 +3588,7 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
                 </svg>
               </button>
               <h3 class="font-bold text-sm sm:text-base text-slate-900 truncate">${escapeHtml(item.title || 'Bộ đề')}</h3>
+              ${item.isShared ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">Đề chung</span>' : ''}
               ${isCurrent ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Đang mở</span>' : ''}
             </div>
             <p class="text-xs text-slate-500 mt-1">${item.questionCount} câu (${item.mcCount || 0} TN • ${item.tfCount || 0} Đ/S • ${item.saCount || 0} TLN) • Cập nhật: ${timeStr}</p>
@@ -3648,6 +3653,64 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
 
     navBtns.library.addEventListener('click', () => switchView('library'));
     document.getElementById('saveCurrentToLibraryBtn').addEventListener('click', () => syncQuizToLibrary(true));
+        async function exportSharedLibraryJson() {
+      const lib = await idbLoadLibrary();
+      if (!lib.length) {
+        showMiniToast('Thư viện đang trống, chưa có đề để xuất.');
+        return;
+      }
+      const payload = lib.map(it => ({
+        ...it,
+        isShared: true
+      }));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'shared_library.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showMiniToast(`Đã xuất shared_library.json (${lib.length} đề). Tải file lên repo GitHub cùng chỗ index.html!`);
+    }
+
+    async function syncSharedLibraryFromGitHub() {
+      if (!/^https?:$/i.test(window.location.protocol)) return;
+      try {
+        const res = await fetch(`./shared_library.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const sharedList = await res.json();
+        if (!Array.isArray(sharedList) || sharedList.length === 0) return;
+
+        const localLib = await idbLoadLibrary();
+        let changed = 0;
+        sharedList.forEach(sItem => {
+          if (!sItem || !sItem.id || !sItem.quiz || !Array.isArray(sItem.quiz.questions)) return;
+          const localIdx = localLib.findIndex(x => x.id === sItem.id);
+          if (localIdx === -1) {
+            localLib.push({ ...sItem, isShared: true });
+            changed++;
+          } else {
+            const localTime = new Date(localLib[localIdx].updatedAt || 0).getTime();
+            const sharedTime = new Date(sItem.updatedAt || 0).getTime();
+            if (sharedTime > localTime) {
+              const keepImportant = !!localLib[localIdx].important || !!sItem.important;
+              localLib[localIdx] = { ...sItem, isShared: true, important: keepImportant };
+              changed++;
+            }
+          }
+        });
+
+        if (changed > 0) {
+          await idbSaveLibrary(localLib);
+          showMiniToast(`Đã cập nhật ${changed} đề mới từ Thư viện chung!`);
+          if (state.view === 'library') renderLibrary();
+        }
+      } catch (e) {
+        // Silent ignore when shared_library.json is absent or offline
+      }
+    }
+
+    document.getElementById('libExportSharedBtn').addEventListener('click', exportSharedLibraryJson);
     document.getElementById('libCreateFromFileInput').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       e.target.value = '';
@@ -3919,6 +3982,7 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
       } else {
         switchView(state.quiz.questions.length > 0 ? 'practice' : 'welcome');
       }
+      syncSharedLibraryFromGitHub();
     })();
   </script>
 </body>
