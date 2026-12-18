@@ -147,7 +147,8 @@
       font-size: calc(1.05rem * var(--font-scale)) !important;
     }
     .mode-option-btn.selected,
-    .tf-score-option-btn.selected {
+    .tf-score-option-btn.selected,
+    .pfilter-option-btn.selected {
       background-color: #EEF2FF;
       border-color: #4F46E5;
       color: #312E81;
@@ -229,7 +230,8 @@
     }
     html.dark .shuffle-option-btn.selected,
     html.dark .mode-option-btn.selected,
-    html.dark .tf-score-option-btn.selected {
+    html.dark .tf-score-option-btn.selected,
+    html.dark .pfilter-option-btn.selected {
       background-color: #312E81 !important;
       border-color: #818CF8 !important;
       color: #EEF2FF !important;
@@ -340,7 +342,7 @@
           <div>
             <h2 class="text-lg font-bold text-slate-900">Tải đề thi lên để luyện tập</h2>
             <p class="text-sm text-slate-500 mt-0.5">
-              Hỗ trợ file <span class="font-medium text-slate-700">.txt, .docx, .pdf, .json</span> hoặc dán trực tiếp nội dung đề.
+              Hỗ trợ file <span class="font-medium text-slate-700">.txt, .docx, .pdf, .json, .md, .csv, .html, .rtf</span> hoặc dán trực tiếp nội dung đề.
             </p>
           </div>
           <button id="downloadTemplateBtn" type="button" class="shrink-0 text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
@@ -351,7 +353,7 @@
 
         <!-- Dropzone -->
         <label id="dropZone" for="fileInput" class="block border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/40 rounded-xl p-6 text-center cursor-pointer transition">
-          <input id="fileInput" type="file" accept=".txt,.docx,.pdf,.json" class="hidden" />
+          <input id="fileInput" type="file" accept=".txt,.docx,.pdf,.json,.md,.csv,.html,.htm,.rtf" class="hidden" />
           <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3">
             <i data-lucide="file-up" class="w-6 h-6"></i>
           </div>
@@ -598,7 +600,7 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
           <label for="libCreateFromFileInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
             <i data-lucide="file-plus-2" class="w-4 h-4"></i>
             Tạo đề từ file
-            <input id="libCreateFromFileInput" type="file" accept=".txt,.docx,.pdf,.json" class="hidden" />
+            <input id="libCreateFromFileInput" type="file" accept=".txt,.docx,.pdf,.json,.md,.csv,.html,.htm,.rtf" class="hidden" />
           </label>
           <label for="libImportJsonInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
             <i data-lucide="file-input" class="w-4 h-4"></i>
@@ -734,7 +736,7 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
         </button>
         <div class="text-center flex-1 min-w-0">
           <h3 id="shuffleModalHeading" class="text-base sm:text-lg font-bold text-slate-900 truncate">Điểm Đúng/Sai & Thời gian</h3>
-          <p id="shuffleModalPageLabel" class="text-[11px] font-semibold text-indigo-600 mt-0.5">Trang 1 / 2</p>
+          <p id="shuffleModalPageLabel" class="text-[11px] font-semibold text-indigo-600 mt-0.5">Trang 1 / 3</p>
         </div>
         <button id="modalNextPageBtn" type="button" title="Ngăn tiếp theo" class="w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition disabled:opacity-40 disabled:cursor-not-allowed">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
@@ -760,12 +762,32 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
         <div class="space-y-1.5 pt-2 border-t border-slate-100">
           <label for="modalTimerInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Đồng hồ đếm ngược (phút — tùy chọn)</label>
           <input id="modalTimerInput" type="tel" inputmode="numeric" pattern="[0-9]*" placeholder="Để trống nếu không giới hạn" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-indigo-500" />
-          <p class="text-[11px] text-slate-400">Hết giờ hệ thống sẽ tự nộp bài và chấm điểm.</p>
+          <p class="text-[11px] text-slate-400">Nhập xong bấm Enter hoặc nút &gt; để chuyển sang chọn dạng luyện tập.</p>
         </div>
       </div>
 
-      <!-- PAGE 2: Shuffle Options -->
+      <!-- PAGE 2: Practice Type Filter -->
       <div id="modalPage2" class="hidden space-y-2.5">
+        <button type="button" data-pfilter="mc" class="pfilter-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
+          <span>Chỉ Trắc nghiệm</span>
+          <i data-lucide="list-checks" class="w-4 h-4 text-indigo-600"></i>
+        </button>
+        <button type="button" data-pfilter="tf" class="pfilter-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
+          <span>Chỉ Đúng / Sai</span>
+          <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i>
+        </button>
+        <button type="button" data-pfilter="sa" class="pfilter-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
+          <span>Chỉ Trả lời ngắn</span>
+          <i data-lucide="hash" class="w-4 h-4 text-indigo-600"></i>
+        </button>
+        <button type="button" data-pfilter="all" class="pfilter-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
+          <span>Cả 3 dạng (đầy đủ)</span>
+          <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+        </button>
+      </div>
+
+      <!-- PAGE 3: Shuffle Options -->
+      <div id="modalPage3" class="hidden space-y-2.5">
         <button id="modalShuffleAnswersBtn" data-mode="answers" type="button" class="shuffle-option-btn w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800 text-sm font-semibold transition flex items-center justify-between">
           <span>Đảo đáp án</span>
           <i data-lucide="arrow-up-down" class="w-4 h-4 text-indigo-600"></i>
@@ -2586,13 +2608,15 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
       const modeSummary = document.getElementById('modeModalSummary');
       if (modeSummary) modeSummary.textContent = `Đã nhận diện ${mcCount} Trắc nghiệm • ${tfCount} Đúng/Sai • ${saCount} Trả lời ngắn.`;
       pendingPracticeMode = null;
+      pendingTfScoringMode = null;
+      pendingPracticeFilter = null;
       pendingShuffleMode = null;
-      pendingTfScoringMode = state.tfScoringMode || 'ladder';
       document.querySelectorAll('.mode-option-btn').forEach(btn => btn.classList.remove('selected'));
       const modeCont = document.getElementById('modeContinueBtn');
       if (modeCont) modeCont.disabled = true;
+      document.querySelectorAll('.tf-score-option-btn').forEach(btn => btn.classList.remove('selected'));
+      document.querySelectorAll('.pfilter-option-btn').forEach(btn => btn.classList.remove('selected'));
       document.querySelectorAll('.shuffle-option-btn').forEach(btn => btn.classList.remove('selected'));
-      document.querySelectorAll('.tf-score-option-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.tfScore === pendingTfScoringMode));
       const confirmBtn = document.getElementById('modalConfirmShuffleBtn');
       if (confirmBtn) confirmBtn.disabled = true;
       const timerIn = document.getElementById('modalTimerInput');
@@ -2640,14 +2664,30 @@ Câu 3: Kết quả của 3 : 2 viết dưới dạng số thập phân (dùng d
             switchView('practice');
             return;
           }
-        } else if (ext === 'txt' || ext === 'docx' || ext === 'pdf') {
+        } else if (['txt', 'md', 'csv', 'html', 'htm', 'rtf', 'docx', 'pdf'].includes(ext)) {
           let rawExtracted = '';
-          if (ext === 'txt') {
+          if (ext === 'txt' || ext === 'md' || ext === 'csv') {
             rawExtracted = await file.text();
+          } else if (ext === 'html' || ext === 'htm') {
+            const htmlTxt = await file.text();
+            rawExtracted = htmlToExamTextWithImages(htmlTxt);
+          } else if (ext === 'rtf') {
+            const rtfTxt = await file.text();
+            rawExtracted = rtfToPlainTextWithUnderline(rtfTxt);
           } else if (ext === 'docx') {
             if (!window.mammoth) throw new Error('Thiếu thư viện đọc .docx');
             const buf = await file.arrayBuffer();
-            const result = await mammoth.convertToHtml({ arrayBuffer: buf });
+            const result = await mammoth.convertToHtml(
+              { arrayBuffer: buf },
+              {
+                includeDefaultStyleMap: true,
+                styleMap: [
+                  "u => u",
+                  "b => strong",
+                  "i => em"
+                ]
+              }
+            );
             rawExtracted = htmlToExamTextWithImages(result.value);
           } else if (ext === 'pdf') {
             if (!window.pdfjsLib) throw new Error('Thiếu thư viện đọc .pdf');
@@ -3075,18 +3115,28 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
 
     // Mode Select Modal & 2-Page Shuffle/Options Modal Bindings
     let pendingPracticeMode = null;
+    let pendingTfScoringMode = null;
+    let pendingPracticeFilter = null;
     let pendingShuffleMode = null;
-    let pendingTfScoringMode = 'ladder';
     let currentModalPage = 1;
 
+    function updateModalConfirmState() {
+      const ready = pendingTfScoringMode !== null && pendingPracticeFilter !== null && pendingShuffleMode !== null;
+      const btn = document.getElementById('modalConfirmShuffleBtn');
+      if (btn) btn.disabled = !ready;
+    }
+
     function setModalPage(p) {
-      currentModalPage = p;
-      document.getElementById('modalPage1').classList.toggle('hidden', p !== 1);
-      document.getElementById('modalPage2').classList.toggle('hidden', p !== 2);
-      document.getElementById('shuffleModalHeading').textContent = p === 1 ? 'Điểm Đúng/Sai & Thời gian' : 'Chọn chế độ đảo đề';
-      document.getElementById('shuffleModalPageLabel').textContent = `Trang ${p} / 2`;
-      document.getElementById('modalPrevPageBtn').disabled = p === 1;
-      document.getElementById('modalNextPageBtn').disabled = p === 2;
+      const page = Math.max(1, Math.min(3, p));
+      currentModalPage = page;
+      document.getElementById('modalPage1').classList.toggle('hidden', page !== 1);
+      document.getElementById('modalPage2').classList.toggle('hidden', page !== 2);
+      document.getElementById('modalPage3').classList.toggle('hidden', page !== 3);
+      const titles = { 1: 'Điểm Đúng/Sai & Thời gian', 2: 'Chọn dạng luyện tập', 3: 'Chọn chế độ đảo đề' };
+      document.getElementById('shuffleModalHeading').textContent = titles[page];
+      document.getElementById('shuffleModalPageLabel').textContent = `Trang ${page} / 3`;
+      document.getElementById('modalPrevPageBtn').disabled = page === 1;
+      document.getElementById('modalNextPageBtn').disabled = page === 3;
       lucide.createIcons();
     }
 
@@ -3100,40 +3150,113 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
     document.getElementById('modeContinueBtn').addEventListener('click', () => {
       if (!pendingPracticeMode) return;
       document.getElementById('modeSelectModal').classList.add('hidden');
+      setModalPage(1);
       document.getElementById('shuffleModal').classList.remove('hidden');
       lucide.createIcons();
     });
 
-    document.getElementById('modalPrevPageBtn').addEventListener('click', () => setModalPage(1));
-    document.getElementById('modalNextPageBtn').addEventListener('click', () => setModalPage(2));
+    document.getElementById('modalPrevPageBtn').addEventListener('click', () => setModalPage(currentModalPage - 1));
+    document.getElementById('modalNextPageBtn').addEventListener('click', () => setModalPage(currentModalPage + 1));
 
-    document.querySelectorAll('.shuffle-option-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        pendingShuffleMode = btn.dataset.mode;
-        document.querySelectorAll('.shuffle-option-btn').forEach(b => b.classList.toggle('selected', b === btn));
-        document.getElementById('modalConfirmShuffleBtn').disabled = false;
-      });
-    });
+    // Page 1: TF scoring + timer (auto-advance when TF chosen & timer filled/Enter)
     document.querySelectorAll('.tf-score-option-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         pendingTfScoringMode = btn.dataset.tfScore;
         document.querySelectorAll('.tf-score-option-btn').forEach(b => b.classList.toggle('selected', b === btn));
+        updateModalConfirmState();
+        const timerVal = (document.getElementById('modalTimerInput').value || '').trim();
+        if (timerVal.length > 0) {
+          setTimeout(() => { if (currentModalPage === 1) setModalPage(2); }, 180);
+        }
       });
     });
-    document.getElementById('modalTimerInput').addEventListener('input', (e) => {
+    const modalTimerEl = document.getElementById('modalTimerInput');
+    modalTimerEl.addEventListener('input', (e) => {
       e.target.value = e.target.value.replace(/[^0-9]/g, '');
     });
-    document.getElementById('modalConfirmShuffleBtn').addEventListener('click', () => {
-      if (pendingShuffleMode === null) {
+    modalTimerEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && pendingTfScoringMode !== null) {
+        e.preventDefault();
         setModalPage(2);
-        showMiniToast('Vui lòng chọn 1 chế độ đảo đề ở Trang 2.');
+      }
+    });
+    modalTimerEl.addEventListener('change', () => {
+      if (pendingTfScoringMode !== null && currentModalPage === 1) {
+        setTimeout(() => { if (currentModalPage === 1) setModalPage(2); }, 180);
+      }
+    });
+
+    // Page 2: Practice type filter -> auto-advance to Page 3
+    document.querySelectorAll('.pfilter-option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pendingPracticeFilter = btn.dataset.pfilter;
+        document.querySelectorAll('.pfilter-option-btn').forEach(b => b.classList.toggle('selected', b === btn));
+        updateModalConfirmState();
+        setTimeout(() => { if (currentModalPage === 2) setModalPage(3); }, 180);
+      });
+    });
+
+    // Page 3: Shuffle mode
+    document.querySelectorAll('.shuffle-option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pendingShuffleMode = btn.dataset.mode;
+        document.querySelectorAll('.shuffle-option-btn').forEach(b => b.classList.toggle('selected', b === btn));
+        updateModalConfirmState();
+      });
+    });
+
+    document.getElementById('modalConfirmShuffleBtn').addEventListener('click', () => {
+      if (pendingTfScoringMode === null) { setModalPage(1); showMiniToast('Vui lòng chọn cách tính điểm Đúng/Sai ở Trang 1.'); return; }
+      if (pendingPracticeFilter === null) { setModalPage(2); showMiniToast('Vui lòng chọn dạng luyện tập ở Trang 2.'); return; }
+      if (pendingShuffleMode === null) { setModalPage(3); showMiniToast('Vui lòng chọn chế độ đảo đề ở Trang 3.'); return; }
+
+      // Filter questions based on selected practice filter (while keeping originalQuestions intact!)
+      const baseQs = state.originalQuestions ? JSON.parse(JSON.stringify(state.originalQuestions)) : JSON.parse(JSON.stringify(state.quiz.questions));
+      const filteredQs = pendingPracticeFilter === 'all' ? baseQs : baseQs.filter(q => q.type === pendingPracticeFilter);
+      if (!filteredQs.length) {
+        const names = { mc: 'Trắc nghiệm', tf: 'Đúng/Sai', sa: 'Trả lời ngắn' };
+        setModalPage(2);
+        showMiniToast(`Đề này không có câu ${names[pendingPracticeFilter] || ''}. Vui lòng chọn dạng khác.`);
         return;
       }
-      state.practiceMode = pendingPracticeMode || 'practice';
-      state.tfScoringMode = pendingTfScoringMode || 'ladder';
+
+      state.practiceMode = pendingPracticeMode;
+      state.tfScoringMode = pendingTfScoringMode;
+      state.quiz.questions = filteredQs;
       const mins = Number((document.getElementById('modalTimerInput').value || '').trim()) || 0;
       startCountdownTimer(mins);
-      confirmShuffleAndStart(pendingShuffleMode);
+
+      // Apply shuffle on the filtered subset directly
+      document.getElementById('shuffleModal').classList.add('hidden');
+      let working = JSON.parse(JSON.stringify(filteredQs));
+      if (pendingShuffleMode === 'answers' || pendingShuffleMode === 'both') {
+        working = working.map(q => {
+          if (q.type === 'mc' && Array.isArray(q.options)) {
+            const indexed = q.options.map((text, idx) => ({ text, isAns: idx === q.answer }));
+            const mixed = shuffleArray(indexed);
+            q.options = mixed.map(it => it.text);
+            const newAns = mixed.findIndex(it => it.isAns);
+            q.answer = (q.answer === null || q.answer === undefined) ? null : newAns;
+          } else if (q.type === 'tf' && Array.isArray(q.subItems)) {
+            const indexed = q.subItems.map((text, idx) => ({ text, ans: q.answers[idx] }));
+            const mixed = shuffleArray(indexed);
+            q.subItems = mixed.map(it => it.text);
+            q.answers = mixed.map(it => it.ans);
+          }
+          return q;
+        });
+      }
+      if (pendingShuffleMode === 'questions' || pendingShuffleMode === 'both') {
+        const mc = shuffleArray(working.filter(q => q.type === 'mc'));
+        const tf = shuffleArray(working.filter(q => q.type === 'tf'));
+        const sa = shuffleArray(working.filter(q => q.type === 'sa'));
+        working = [...mc, ...tf, ...sa];
+      }
+      state.quiz.questions = working;
+      state.shuffleMode = pendingShuffleMode;
+      initProgress(state.quiz.questions);
+      saveQuizToStorage();
+      switchView('practice');
     });
 
     // Flag toggle & grid filters
@@ -3272,6 +3395,25 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
       }
     }
 
+    function rtfToPlainTextWithUnderline(rtf) {
+      let s = String(rtf || '');
+      // Convert Unicode escapes \uNNNN?
+      s = s.replace(/\\u(-?\d+)\??/g, (_, code) => {
+        let n = Number(code);
+        if (n < 0) n += 65536;
+        return String.fromCharCode(n);
+      });
+      // Preserve underline spans
+      s = s.replace(/\\ulnone\b/g, '</u>').replace(/\\ul\b/g, '<u>');
+      // Line breaks
+      s = s.replace(/\\par\b/g, '\n').replace(/\\line\b/g, '\n').replace(/\\tab\b/g, ' ');
+      // Hex escapes \'xx
+      s = s.replace(/\\'([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+      // Strip remaining RTF control words & braces
+      s = s.replace(/\\[a-zA-Z]+-?\d* ?/g, '').replace(/[{}]/g, '');
+      return s;
+    }
+
     function htmlToExamTextWithImages(htmlStr) {
       const doc = new DOMParser().parseFromString(htmlStr, 'text/html');
       doc.querySelectorAll('img').forEach(img => {
@@ -3283,7 +3425,7 @@ Câu 3: Kết quả của phép tính 3 : 2 viết dưới dạng số thập ph
           img.remove();
         }
       });
-      doc.querySelectorAll('u').forEach(el => {
+      doc.querySelectorAll('u, ins, span[style*="underline"]').forEach(el => {
         el.replaceWith(doc.createTextNode('<u>' + el.textContent + '</u>'));
       });
       doc.querySelectorAll('sub').forEach(el => {
